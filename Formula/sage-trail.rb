@@ -1,0 +1,33 @@
+class SageTrail < Formula
+  desc "Local history archive, query, diff, assert, and backup CLI"
+  homepage "https://github.com/nelsondsouza-dev/sage-trail"
+  version "0.2.3"
+  license "Apache-2.0"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/nelsondsouza-dev/sage-trail/releases/download/v0.2.3/sage-trail-v0.2.3-aarch64-apple-darwin.tar.gz"
+      sha256 "c3210b0b52d3c0d68d1ed3b8573963a231e898b23f3ef438d3d14ad5624f463e"
+    end
+  end
+
+  on_linux do
+    on_intel do
+      url "https://github.com/nelsondsouza-dev/sage-trail/releases/download/v0.2.3/sage-trail-v0.2.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "cc0d5158e29b327c5f77840c479c2bca8f5d70f6ceac47b54588a1955589101b"
+    end
+    on_arm do
+      url "https://github.com/nelsondsouza-dev/sage-trail/releases/download/v0.2.3/sage-trail-v0.2.3-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "84ef77aa571c712c5f406b5b4db82d3200a64903a42aa13d3940500180082f9d"
+    end
+  end
+
+  def install
+    bin.install "trail"
+    doc.install "README.md", "LICENSE", "NOTICE"
+  end
+
+  test do
+    assert_match "Usage", shell_output("#{bin}/trail --help")
+  end
+end
